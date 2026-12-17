@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bottle Drive · YellowJackets 9449</title>
+<meta name="description" content="Leave us your bottles! The 9449 YellowJackets are holding a bottle drive on Sunday, January 3 to fundraise for their 2027 season."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z' fill='%23FFD60A'/%3E%3Cpath d='M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--yellow:#FFD60A;--gold:#F5A800;--text:#424245;--muted:#6e6e73;--light:#f5f5f7;--sans:'Outfit',Arial,Helvetica,sans-serif;--hand:'Caveat','Comic Sans MS',cursive}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:#1d1d1f;background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+::selection{background:var(--yellow);color:#000}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.4rem}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hand{font-family:var(--hand);font-weight:700}
+.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.8rem 1.5rem;border-radius:999px;border:2px solid #000;background:var(--yellow);color:#000;font:600 1rem var(--sans);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--gold)}
+.btn.line{background:transparent}
+.btn.line:hover{background:var(--yellow)}
+
+header{border-bottom:1px solid #e5e5ea}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.1rem}
+.brand b{background:#000;color:var(--yellow);font-size:.75rem;padding:3px 7px;border-radius:6px}
+header a.back{font-size:.95rem;font-weight:500;color:var(--text)}
+
+.hero{padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(3rem,9vw,5.8rem);margin-bottom:1.1rem}
+.hero p{font-size:1.2rem;color:var(--text);max-width:440px}
+.date{justify-self:center;background:var(--yellow);border:2px solid #000;border-radius:6px;box-shadow:8px 8px 0 #000;padding:1.4rem 2rem 1.6rem;text-align:center;transform:rotate(3deg)}
+.date .hand{font-size:1.7rem;line-height:1}
+.date strong{display:block;font-size:clamp(4.5rem,12vw,6.5rem);font-weight:800;line-height:.95;letter-spacing:-.04em}
+.date span{font-weight:700;font-size:1.25rem}
+
+.steps{padding:clamp(2rem,5vw,3.5rem) 0}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.steps li{border:2px solid #000;border-radius:14px;padding:1.4rem 1.3rem 1.5rem}
+.steps li:nth-child(2){background:var(--light);transform:rotate(-1deg)}
+.steps .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#000;color:var(--yellow);font-weight:800;margin-bottom:.8rem}
+.steps h3{font-size:1.5rem;margin-bottom:.3rem}
+.steps p{color:var(--text)}
+
+.tagsec{padding:1rem 0 clamp(2.5rem,6vw,4rem)}
+.tag{position:relative;max-width:640px;margin:0 auto;border:2px dashed #000;border-radius:10px;padding:1.6rem 1.6rem 1.5rem;background:#fff}
+.tag::before{content:"tape me to the bag";position:absolute;top:-1.05rem;left:1.2rem;background:var(--yellow);border:2px solid #000;border-radius:4px;padding:0 .7rem;font:700 1.35rem/1.5 var(--hand);transform:rotate(-2deg)}
+.tag h2{font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:.5rem}
+.tag p{margin-bottom:.9rem}
+.tag .by{font-size:.95rem;color:var(--muted)}
+.printrow{text-align:center;margin-top:1.4rem}
+
+.comp{padding:clamp(2.5rem,6vw,4rem) 0;background:var(--light);border-block:2px solid #000}
+.comp h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.7rem}
+.comp .lead{font-size:1.15rem;color:var(--text);max-width:560px;margin-bottom:1.8rem}
+.comp dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.8rem}
+.comp dl div{background:#fff;border:2px solid #000;border-radius:10px;padding:1rem 1.2rem}
+.comp dt{font:700 1.5rem/1 var(--hand);margin-bottom:.3rem}
+.comp dd{font-weight:500}
+.comp .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.about{background:#000;color:#fff;padding:clamp(2.5rem,6vw,4rem) 0}
+.about .wrap{display:flex;justify-content:space-between;gap:1.5rem 2.5rem;flex-wrap:wrap;align-items:center}
+.about p{max-width:480px;font-size:1.1rem;color:#d2d2d7}
+.about p strong{color:var(--yellow);font-weight:600}
+.links{display:flex;flex-direction:column;gap:.5rem;font-weight:600}
+.links a{text-decoration:none;color:var(--yellow)}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+
+footer{padding:1.5rem 0;font-size:.9rem;color:var(--muted)}
+
+@media(max-width:700px){
+  .hero .wrap{grid-template-columns:1fr}
+  .date{justify-self:start;margin-top:.5rem}
+  .steps ol,.comp dl{grid-template-columns:1fr}
+  .steps li:nth-child(2){transform:none}
+}
+@media print{
+  body *{visibility:hidden}
+  .tag,.tag *{visibility:visible}
+  .tag{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z" fill="#FFD60A" stroke="#000" stroke-width="1.5"/><path d="M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg>
+      YellowJackets <b>9449</b>
+    </a>
+    <a class="back" href="index.html">Back to the team page</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Leave us your <span class="hl">bottles!</span></h1>
+        <p>Support a local robotics team empowering youth. We’re holding a bottle drive to raise money for our 2027 season.</p>
+      </div>
+      <div class="date" aria-label="Sunday, January 3">
+        <div class="hand">pickup day</div>
+        <strong>Jan 3</strong>
+        <span>Sunday</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how" style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:1.4rem">How to help</h2>
+      <ol>
+        <li><span class="n">1</span><h3>Bag your bottles</h3><p>Fill up a bag with your bottles.</p></li>
+        <li><span class="n">2</span><h3>Tape the tag on</h3><p>That’s how we know it’s for us. Grab the tag below.</p></li>
+        <li><span class="n">3</span><h3>Leave it out</h3><p>Set it out for pickup on Sunday, January 3.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tagsec" aria-label="Bag tag">
+    <div class="wrap">
+      <div class="tag">
+        <h2>Bottles for the 9449 YellowJackets</h2>
+        <p>Please pick these up on Sunday, January 3. Thank you for supporting our 2027 season!</p>
+        <p class="by">yellowjackets_9449 on Instagram · albertarobotics.com</p>
+      </div>
+      <div class="printrow"><button class="btn" type="button" onclick="window.print()">Print a tag</button></div>
+    </div>
+  </section>
+
+  <section class="comp" id="rockies">
+    <div class="wrap">
+      <h2>Come watch us in <span class="hl">Calgary.</span></h2>
+      <p class="lead">The Canadian Rockies Regional is Calgary’s first FRC regional since 2019, and the YellowJackets are competing. Robots, noise, and teams from across the region. It’s free to watch.</p>
+      <dl>
+        <div><dt>when</dt><dd>March 31 to April 3, 2027. Public days are April 1–3.</dd></div>
+        <div><dt>where</dt><dd>STEM Innovation Academy, 3636 Research Road NW, Calgary</dd></div>
+        <div><dt>cost</dt><dd>Free for the public</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn" href="https://frc-events.firstinspires.org/2027/ABCA" target="_blank" rel="noopener">Event details</a>
+        <a class="btn line" href="https://maps.google.com/?q=STEM+Innovation+Academy+3636+Research+Road+NW+Calgary+AB" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <p>We’re a local <strong>FIRST Robotics Competition</strong> team from Calgary, competing in the 2026–2027 BioCore season. Every bag helps.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/yellowjackets_9449" target="_blank" rel="noopener">Instagram: yellowjackets_9449</a>
+        <a href="https://albertarobotics.com" target="_blank" rel="noopener">albertarobotics.com</a>
+        <a href="mailto:tech@albertarobotics.com">Questions? tech@albertarobotics.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Team 9449 YellowJackets, Calgary, AB</div></footer>
+
+</body>
+</html>
