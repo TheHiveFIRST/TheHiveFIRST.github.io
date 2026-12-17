@@ -1,1281 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>YellowJackets 9449 · FIRST Robotics Competition · Calgary, AB</title>
-  <meta name="description" content="Team 9449 YellowJackets — Calgary's student-led FIRST Robotics Competition team. Rookies in 2024, regional champions in 2026. Hosting the 2027 Canadian Rockies Regional."/>
-  <meta name="theme-color" content="#000000"/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z' fill='%23FFD60A'/%3E%3Cpath d='M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15' stroke='%23111' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --yellow: #F5A800;
-      --yellow-bright: #FFD60A;
-      --yellow-deep: #CC8800;
-      --black: #000000;
-      --ink: #0a0a0b;
-      --surface: #161617;
-      --card: #1d1d1f;
-      --light: #f5f5f7;
-      --white: #f5f5f7;
-      --muted: #86868b;
-      --muted-light: #6e6e73;
-      --line: rgba(255,255,255,0.1);
-      --radius: 26px;
-    }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-    body {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--black);
-      color: var(--white);
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    img { max-width: 100%; }
-    a { -webkit-tap-highlight-color: transparent; }
-    ::selection { background: var(--yellow-bright); color: #111; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YellowJackets 9449 · FIRST Robotics · Calgary</title>
+<meta name="description" content="Team 9449 YellowJackets, a student-led FIRST Robotics Competition team from Calgary. Rookies in 2024, regional champions in 2026. Hosting the 2027 Canadian Rockies Regional."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z' fill='%23FFD60A'/%3E%3Cpath d='M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --yellow:#FFD60A; --gold:#F5A800; --deep:#CC8800;
+  --black:#000; --ink:#1d1d1f; --text:#424245; --muted:#6e6e73;
+  --light:#f5f5f7; --white:#fff;
+  --sans:'Outfit',Arial,Helvetica,sans-serif; --hand:'Caveat','Comic Sans MS',cursive;
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--yellow);color:#000}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.4rem}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.8rem}
+p.sub{font-size:1.12rem;color:var(--text);max-width:520px}
+.note{font-family:var(--hand);font-weight:700;font-size:1.5rem;line-height:1.1;color:#000}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{display:inline-block;font-weight:600;font-size:1rem;text-decoration:none;padding:.8rem 1.5rem;border-radius:999px;border:2px solid #000;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.solid{background:var(--yellow);color:#000}
+.btn.solid:hover{background:var(--gold)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.black{background:#000;color:var(--yellow)}
 
-    /* ---------- REVEAL ---------- */
-    html.js .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity .9s cubic-bezier(.16,1,.3,1) var(--delay, 0s), transform .9s cubic-bezier(.16,1,.3,1) var(--delay, 0s);
-    }
-    html.js .reveal.in { opacity: 1; transform: none; }
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e5e5ea}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.brand b{background:#000;color:var(--yellow);font-size:.75rem;padding:3px 7px;border-radius:6px}
+.links{display:flex;gap:1.6rem;list-style:none;font-size:.95rem;font-weight:500}
+.links a{text-decoration:none;color:var(--text)}
+.links a:hover{color:#000;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.nav .btn{padding:.45rem 1.1rem;font-size:.9rem}
 
-    /* ---------- PROMO BANNER ---------- */
-    .promo {
-      position: relative;
-      z-index: 900;
-      background: linear-gradient(90deg, #FFD60A 0%, #F5A800 100%);
-      color: #111;
-      padding: 11px 52px 11px 20px;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .promo-inner {
-      max-width: 1120px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: center;
-      gap: 10px; flex-wrap: wrap;
-    }
-    .promo-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #111; color: var(--yellow-bright);
-      font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-      padding: 3px 9px; border-radius: 980px;
-    }
-    .promo-tag::before {
-      content: ''; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--yellow-bright); animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    .promo-text { font-weight: 500; }
-    .promo-text strong { font-weight: 700; }
-    .promo-short { display: none; }
-    .promo-link {
-      color: #111; font-weight: 700; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 3px;
-      border-bottom: 1px solid rgba(0,0,0,.35);
-      transition: gap .25s;
-    }
-    .promo-link:hover { gap: 7px; }
-    .promo-close {
-      position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
-      width: 26px; height: 26px; border-radius: 50%; border: none;
-      background: rgba(0,0,0,.12); color: #111; cursor: pointer;
-      font-size: 16px; line-height: 1; display: grid; place-items: center;
-      transition: background .2s;
-    }
-    .promo-close:hover { background: rgba(0,0,0,.25); }
+/* hero */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,6rem)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.4vw,5.6rem);font-weight:800;line-height:.98;letter-spacing:-.035em;margin-bottom:1.3rem}
+.hero p.sub{margin-bottom:1.8rem}
+.hero .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.pic{position:relative;justify-self:center;width:min(100%,400px)}
+.pic .frame{background:#fff;padding:12px 12px 14px;border:2px solid #000;border-radius:6px;transform:rotate(2.5deg);box-shadow:8px 8px 0 var(--yellow)}
+.pic img{aspect-ratio:4/5;object-fit:cover;object-position:42% center;width:100%;border-radius:2px}
+.tape{position:absolute;top:-14px;left:50%;width:96px;height:28px;background:rgba(255,214,10,.85);transform:translateX(-50%) rotate(-4deg);z-index:2}
+.pic .note{position:absolute;left:-6%;bottom:-6%;background:var(--yellow);padding:.5rem .9rem;border-radius:4px;transform:rotate(-5deg);font-size:1.6rem;border:2px solid #000}
 
-    /* ---------- NAV ---------- */
-    .nav {
-      position: sticky; top: 0; z-index: 800;
-      height: 52px;
-      background: rgba(22,22,23,.72);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      transition: background .3s;
-    }
-    .nav.scrolled { background: rgba(18,18,19,.88); }
-    .nav-inner {
-      max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 1.5rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 9px;
-      text-decoration: none; color: var(--white); flex-shrink: 0;
-    }
-    .brand-name {
-      font-family: 'Bebas Neue', sans-serif; font-size: 1.22rem; letter-spacing: .07em;
-      line-height: 1; padding-top: 2px;
-    }
-    .brand-num {
-      font-family: 'Bebas Neue', sans-serif; font-size: .78rem; letter-spacing: .08em;
-      background: var(--yellow-bright); color: #111; padding: 3px 6px 2px; border-radius: 5px;
-      line-height: 1;
-    }
-    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
-    .nav-links a {
-      font-size: 12.5px; color: #d2d2d7; text-decoration: none; opacity: .88;
-      transition: color .2s, opacity .2s;
-    }
-    .nav-links a:hover { color: var(--yellow-bright); opacity: 1; }
-    .nav-cta {
-      font-size: 12.5px; font-weight: 600; text-decoration: none;
-      color: #111; background: var(--yellow-bright);
-      padding: 7px 15px; border-radius: 980px;
-      transition: transform .25s, filter .25s; flex-shrink: 0;
-    }
-    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+/* stats */
+.stats{background:var(--yellow);padding:2rem 0;border-block:2px solid #000}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stats strong{display:block;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.stats span{font-size:.95rem;font-weight:500}
 
-    /* ---------- SHARED ---------- */
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
-    .section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
-    .eyebrow {
-      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--yellow-bright); margin-bottom: 1rem;
-    }
-    .display {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.7rem, 6.4vw, 5rem);
-      line-height: .93; letter-spacing: .015em;
-      margin-bottom: 1.2rem;
-    }
-    .lead { font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.65; color: var(--muted); max-width: 620px; }
-    .silver {
-      background: linear-gradient(180deg, #ffffff 15%, #a1a1a6 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .gold-text {
-      background: linear-gradient(180deg, #FFF3B0 0%, #FFD60A 45%, #F5A800 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      border-radius: 980px; font-size: 15px; font-weight: 600;
-      padding: .85rem 1.65rem; text-decoration: none; line-height: 1.2;
-      transition: transform .25s cubic-bezier(.16,1,.3,1), filter .25s, background .25s, color .25s, border-color .25s;
-      border: 1px solid transparent; cursor: pointer;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold {
-      background: linear-gradient(180deg, #FFD60A, #F5A800); color: #111;
-      box-shadow: 0 10px 34px rgba(245,168,0,.28);
-    }
-    .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 14px 40px rgba(245,168,0,.36); }
-    .btn-outline-light { border-color: rgba(255,255,255,.28); color: var(--white); }
-    .btn-outline-light:hover { border-color: var(--yellow-bright); color: var(--yellow-bright); }
-    .btn-dark { background: #111; color: var(--yellow-bright); box-shadow: 0 12px 30px rgba(0,0,0,.22); }
-    .btn-dark:hover { filter: brightness(1.15); }
-    .btn-outline-dark { border-color: rgba(0,0,0,.35); color: #111; }
-    .btn-outline-dark:hover { background: #111; color: var(--yellow-bright); }
-    .link-arrow {
-      color: var(--yellow-bright); font-size: 15px; font-weight: 600; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .link-arrow span { transition: transform .25s; }
-    .link-arrow:hover span { transform: translateX(4px); }
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.about p.sub{margin-bottom:1.4rem}
+.does{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem}
+.does li{border:2px solid #000;border-radius:999px;padding:.35rem 1rem;font-weight:600;font-size:.98rem}
+.does li:nth-child(odd){background:var(--yellow)}
+.snaps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.snap{background:#fff;padding:8px 8px 10px;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0 #000}
+.snap:nth-child(1){transform:rotate(-2deg)}
+.snap:nth-child(2){transform:rotate(1.6deg);margin-top:18px}
+.snap:nth-child(3){transform:rotate(1.2deg)}
+.snap:nth-child(4){transform:rotate(-1.8deg);margin-top:18px}
+.snap img{aspect-ratio:1;object-fit:cover;width:100%}
+.snap figcaption{font-family:var(--hand);font-weight:700;font-size:1.25rem;text-align:center;padding-top:.3rem;line-height:1}
 
-    /* ---------- HERO ---------- */
-    .hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); background: #000; }
-    .hex-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .65; }
-    .hero-glow {
-      position: absolute; top: -220px; left: 50%; transform: translateX(-50%);
-      width: min(1000px, 120vw); height: 760px; pointer-events: none;
-      background: radial-gradient(closest-side, rgba(245,168,0,.3), rgba(245,168,0,.06) 55%, transparent 75%);
-      filter: blur(10px);
-    }
-    .hero-inner { position: relative; text-align: center; }
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-      color: #d2d2d7; background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      padding: 7px 15px; border-radius: 980px; margin-bottom: 1.5rem;
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    }
-    .hero-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow-bright); box-shadow: 0 0 12px var(--yellow-bright); }
-    .hero-name {
-      display: block; font-weight: 700; font-size: clamp(.78rem, 1.9vw, 1.05rem);
-      letter-spacing: .46em; text-transform: uppercase; color: var(--yellow-bright);
-      padding-left: .46em; margin-bottom: .55rem;
-    }
-    .hero-num {
-      display: block; font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(7.5rem, 24vw, 16rem); line-height: .78; letter-spacing: .02em;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF6CC 34%, #FFD60A 68%, #D99200 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 16px 60px rgba(245,168,0,.25));
-      padding-bottom: .06em;
-    }
-    .hero-tagline {
-      font-size: clamp(1.35rem, 3.1vw, 2.05rem); font-weight: 600;
-      line-height: 1.2; letter-spacing: -.02em; margin-top: 1.15rem; color: var(--white);
-    }
-    .hero-tagline span { display: block; color: #86868b; }
-    .hero-sub { font-size: 1.02rem; line-height: 1.65; color: #a1a1a6; max-width: 580px; margin: 1.25rem auto 0; }
-    .hero-cta { display: flex; align-items: center; justify-content: center; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.9rem; }
+/* awards */
+.awards{background:#000;color:#fff}
+.awards p.sub{color:#a1a1a6}
+.awards .top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;margin-bottom:3rem}
+.awards .top img{border-radius:8px;border:2px solid var(--yellow);aspect-ratio:4/3;object-fit:cover;object-position:center 35%;width:100%;transform:rotate(1.5deg)}
+.big{background:var(--yellow);color:#000;border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.2rem}
+.big h3{font-size:clamp(1.7rem,3.6vw,2.4rem);margin:.2rem 0 .4rem}
+.big p{font-weight:500;max-width:560px}
+.big small,.row small{font-size:.9rem;font-weight:600}
+.row{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:1.15rem 0;border-top:1px solid #333;align-items:baseline}
+.row:last-child{border-bottom:1px solid #333}
+.row time{font-weight:700;color:var(--yellow);font-size:1.1rem}
+.row h3{font-size:1.3rem;margin-bottom:.15rem}
+.row p{color:#a1a1a6;font-size:.98rem}
+.row small{color:var(--yellow)}
 
-    .hero-stage {
-      position: relative; max-width: 1060px; margin: clamp(2.6rem, 5vw, 4rem) auto 0;
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(1rem, 3vw, 2.4rem);
-      align-items: center;
-    }
-    .hero-shot {
-      position: relative; width: clamp(240px, 25vw, 340px); aspect-ratio: 4 / 5;
-      border-radius: 30px; overflow: hidden; background: #0c0c0d;
-      border: 1px solid rgba(255,255,255,.14);
-      box-shadow: 0 42px 110px rgba(0,0,0,.75), 0 0 140px rgba(245,168,0,.16);
-       justify-self: center;
-    }
-    .hero-shot::after {
-      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -60px 70px rgba(0,0,0,.35);
-    }
-    .hero-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 42% center; display: block; }
-    .float-card {
-      width: min(232px, 100%); padding: 1.35rem 1.4rem; border-radius: 22px; text-align: left;
-      background: rgba(29,29,31,.74);
-      -webkit-backdrop-filter: saturate(160%) blur(20px); backdrop-filter: saturate(160%) blur(20px);
-      border: 1px solid rgba(255,255,255,.11);
-      box-shadow: 0 22px 55px rgba(0,0,0,.45);
-      animation: floaty 7s ease-in-out infinite alternate;
-    }
-    .float-left { justify-self: end; }
-    .float-right { justify-self: start; animation-delay: -3.5s; }
-    @keyframes floaty { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
-    .float-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow-bright); margin-bottom: .4rem; }
-    .float-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; line-height: .98; letter-spacing: .025em; margin-bottom: .35rem; }
-    .float-sub { font-size: 12.5px; line-height: 1.5; color: #a1a1a6; }
+/* life */
+.life{background:var(--light)}
+.life .head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.grid{column-count:3;column-gap:16px}
+.grid figure{break-inside:avoid;margin:0 0 16px;background:#fff;padding:9px 9px 11px;border:2px solid #000;border-radius:4px}
+.grid figure:nth-child(3n+1){transform:rotate(-1.2deg)}
+.grid figure:nth-child(3n+2){transform:rotate(1deg)}
+.grid figure:nth-child(3n){transform:rotate(-.5deg)}
+.grid img{width:100%;height:auto}
+.grid figcaption{font-family:var(--hand);font-weight:700;font-size:1.25rem;padding-top:.45rem;line-height:1.05}
 
-    /* ---------- STATS ---------- */
-    .stats { background: #050505; padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-      background: rgba(255,255,255,.09);
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 26px; overflow: hidden;
-    }
-    .stat { background: #0d0d0e; text-align: center; padding: 2rem 1rem 1.75rem; }
-    .stat-num {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 3.9rem); line-height: 1;
-      background: linear-gradient(180deg, #ffffff 15%, #86868b 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .stat:last-child .stat-num {
-      background: linear-gradient(180deg, #FFF3B0 0%, #FFD60A 45%, #F5A800 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .stat-label { font-size: 11.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: .45rem; }
+/* seasons */
+.yr{display:grid;grid-template-columns:200px 1fr;gap:2rem;padding:2rem 0;border-top:2px solid #000}
+.yr:last-child{border-bottom:2px solid #000}
+.yr h3{font-size:clamp(2.8rem,6vw,4.2rem);font-weight:800;line-height:.9}
+.yr .rec{font-weight:600;margin-top:.5rem}
+.yr .rec span{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
+.ev{padding:.9rem 0;border-bottom:1px solid #e5e5ea;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem}
+.ev:first-child{padding-top:0}
+.ev:last-child{border:0;padding-bottom:0}
+.ev b{font-size:1.1rem;font-weight:600}
+.ev .where{display:block;color:var(--muted);font-size:.92rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.tag{font-size:.85rem;font-weight:500;background:var(--light);padding:.2rem .7rem;border-radius:999px}
+.tag.win{background:var(--yellow);font-weight:700;border:1.5px solid #000}
+.yr.next h3{background:linear-gradient(transparent 60%,var(--yellow) 60% 92%,transparent 92%);display:inline-block}
 
-    /* ---------- HIVE (LIGHT) ---------- */
-    .hive { background: var(--light); color: #1d1d1f; }
-    .hive .eyebrow { color: #A86500; }
-    .hive .lead { color: #424245; }
-    .hive .display .dim { color: #86868b; }
-    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: clamp(2.2rem, 4vw, 3.2rem); }
-    .tile {
-      position: relative; border-radius: var(--radius); overflow: hidden; background: #e3e2de;
-      box-shadow: 0 2px 10px rgba(0,0,0,.04);
-    }
-    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
-    .tile:hover img { transform: scale(1.035); }
-    .tile-cap {
-      position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem 1.2rem 1rem;
-      background: linear-gradient(to top, rgba(0,0,0,.72), transparent);
-      color: #fff; font-size: 12.5px; font-weight: 500; line-height: 1.35; pointer-events: none;
-    }
-    .tile-cap strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 1px; }
-    .tile-team { grid-column: span 7; min-height: 442px; }
-    .tile-team img { position: absolute; inset: 0; object-position: center 32%; }
-    .tile-skills {
-      grid-column: span 5; background: #111112; color: var(--white);
-      padding: clamp(1.4rem, 2.6vw, 2.2rem); display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .tile-skills .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow-bright); margin-bottom: .55rem; }
-    .tile-skills h3 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.85rem, 3vw, 2.3rem); line-height: .95; letter-spacing: .02em; margin-bottom: .9rem; }
-    .skill { display: flex; gap: 13px; align-items: flex-start; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.09); }
-    .skill:first-of-type { border-top: 1px solid rgba(255,255,255,.09); }
-    .skill-ic {
-      width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center;
-      background: rgba(255,214,10,.1); border: 1px solid rgba(255,214,10,.25); color: var(--yellow-bright);
-      border-radius: 10px;
-    }
-    .skill-name { font-size: 13.5px; font-weight: 600; color: #fff; margin-bottom: 2px; }
-    .skill-desc { font-size: 12px; line-height: 1.5; color: #86868b; }
-    .tile-photo { grid-column: span 3; min-height: 252px; }
-    .tile-photo img { position: absolute; inset: 0; }
+/* 2027 */
+.rock{background:#000;color:#fff;text-align:center}
+.rock h2{max-width:760px;margin-inline:auto}
+.rock p.sub{margin:0 auto;color:#a1a1a6}
+.cd{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);margin:2.2rem auto}
+.cd div{flex:1;max-width:130px;border:2px solid var(--yellow);border-radius:14px;padding:1rem .3rem .8rem}
+.cd strong{display:block;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums}
+.cd span{font-size:.85rem;color:#a1a1a6}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:760px;margin:0 auto 2rem;text-align:left}
+.facts dt{font-family:var(--hand);font-size:1.4rem;color:var(--yellow);font-weight:700}
+.facts dd{font-size:1rem}
+.rock .btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.rock .btn.line{color:#fff}
+.rock .small{font-size:.92rem;color:#a1a1a6;margin-top:1.4rem}
 
-    /* ---------- AWARDS (DARK) ---------- */
-    .awards { background: #000; }
-    .awards-head { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 3.6rem); }
-    .awards-photo {
-      position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3;
-      border: 1px solid rgba(255,255,255,.12); background: #111;
-      box-shadow: 0 30px 80px rgba(0,0,0,.55);
-    }
-    .awards-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
-    .awards-photo .tile-cap { padding: 2.6rem 1.3rem 1.1rem; }
-    .awards-photo .tile-cap span { color: var(--yellow-bright); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 2px; }
-    .awards-photo .tile-cap strong { font-size: 15px; }
-    .awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .award {
-      background: #151516; border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius);
-      padding: clamp(1.4rem, 2.4vw, 2rem); display: flex; flex-direction: column; min-height: 236px;
-      transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s, background .35s;
-    }
-    .award:hover { transform: translateY(-4px); border-color: rgba(255,214,10,.34); background: #19191b; }
-    .award-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; }
-    .award-icon {
-      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(255,214,10,.11); border: 1px solid rgba(255,214,10,.25); color: var(--yellow-bright); flex-shrink: 0;
-    }
-    .award-year { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .award h3 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: .98; letter-spacing: .025em; margin-bottom: .55rem; color: #fff; }
-    .award p { font-size: 13.5px; line-height: 1.6; color: #a1a1a6; margin-bottom: 1rem; }
-    .award-event { margin-top: auto; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,214,10,.78); }
-    .award-feature {
-      grid-column: span 2; position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #FFD60A 0%, #F5A800 58%, #DC9200 100%);
-      border: none; color: #111; min-height: 250px; justify-content: flex-end;
-    }
-    .award-feature:hover { background: linear-gradient(135deg, #FFDD2E 0%, #F7AE08 58%, #E09900 100%); border: none; }
-    .award-feature .award-icon { background: #111; border-color: #111; color: var(--yellow-bright); }
-    .award-feature .award-year { color: rgba(0,0,0,.65); }
-    .award-feature h3 { color: #111; font-size: clamp(2.1rem, 3.8vw, 3rem); max-width: 440px; }
-    .award-feature p { color: rgba(0,0,0,.74); max-width: 430px; font-weight: 500; }
-    .award-feature .award-event { color: rgba(0,0,0,.68); }
-    .feature-mark {
-      position: absolute; right: 1.6rem; top: 50%; transform: translateY(-50%) rotate(-4deg);
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(6rem, 13vw, 10rem); line-height: 1;
-      color: rgba(0,0,0,.13); pointer-events: none; user-select: none;
-    }
-    .award-wide { grid-column: span 2; }
-    .award-streak {
-      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--yellow-bright); background: rgba(255,214,10,.1);
-      border: 1px solid rgba(255,214,10,.25); padding: 4px 10px; border-radius: 980px; margin-bottom: .9rem;
-    }
+/* connect */
+.connect{background:var(--yellow);text-align:center;border-bottom:2px solid #000}
+.connect p.sub{margin:0 auto 1.6rem;color:#000}
+.connect .btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.connect .links2{margin-top:1.4rem;font-weight:600;display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}
 
-    /* ---------- HIVE LIFE (LIGHT) + VIDEO ---------- */
-    .life { background: var(--light); color: #1d1d1f; }
-    .life .eyebrow { color: #A86500; }
-    .life .lead { color: #424245; }
-    .life-top { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-    .video-wrap {
-      border-radius: 28px; overflow: hidden; background: #000; aspect-ratio: 16 / 9;
-      box-shadow: 0 28px 70px rgba(0,0,0,.24), 0 2px 0 rgba(255,255,255,.4) inset;
-      position: relative;
-    }
-    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .video-note { font-size: 12px; color: var(--muted-light); margin-top: .75rem; }
-    .video-note a { color: #1d1d1f; font-weight: 600; }
-    .gallery-grid { column-count: 3; column-gap: 14px; }
-    .gallery-item {
-      position: relative; display: block; break-inside: avoid; margin-bottom: 14px;
-      border-radius: 22px; overflow: hidden; background: #dedcd6;
-      box-shadow: 0 2px 10px rgba(0,0,0,.05);
-    }
-    .gallery-item img { width: 100%; height: auto; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
-    .gallery-item:hover img { transform: scale(1.045); }
-    .gallery-item .tile-cap { padding: 2.2rem 1rem .85rem; font-size: 12px; }
+footer{background:#000;color:#a1a1a6;font-size:.9rem;padding:1.8rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{text-decoration:none;margin-left:1rem}
+footer a:hover{color:var(--yellow)}
 
-    /* ---------- SEASONS ---------- */
-    .seasons { background: #000; }
-    .split-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.2rem, 4vw, 3.2rem); }
-    .split-head .lead { max-width: 390px; font-size: 1rem; }
-    .season {
-      display: grid; grid-template-columns: 250px 1fr; gap: clamp(1.5rem, 4vw, 3.5rem);
-      padding: clamp(2rem, 4vw, 2.9rem) 0; border-top: 1px solid var(--line);
-    }
-    .season:last-child { border-bottom: 1px solid var(--line); }
-    .season-year {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.6rem, 6vw, 4.8rem); line-height: .82;
-      background: linear-gradient(180deg, #ffffff 15%, #86868b 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .season.next .season-year {
-      background: linear-gradient(180deg, #FFF3B0 0%, #FFD60A 45%, #F5A800 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .season-tag { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow-bright); margin-top: .8rem; }
-    .season-record { font-size: 14.5px; font-weight: 600; color: var(--white); margin-top: .95rem; line-height: 1.45; }
-    .season-record span { display: block; font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; }
-    .season-note { font-size: 12px; line-height: 1.55; color: #6e6e73; margin-top: .7rem; }
-    .season-events { display: flex; flex-direction: column; gap: 12px; }
-    .event {
-      background: #131314; border: 1px solid rgba(255,255,255,.07); border-radius: 20px;
-      padding: 1.3rem 1.5rem; transition: border-color .3s, background .3s;
-    }
-    .event:hover { border-color: rgba(255,255,255,.16); background: #17171a; }
-    .event.highlight {
-      border-color: rgba(255,214,10,.36);
-      background: linear-gradient(135deg, rgba(255,214,10,.09), rgba(19,19,20,.92) 60%);
-    }
-    .event-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; flex-wrap: wrap; }
-    .event-name { font-size: 1.02rem; font-weight: 600; color: #f5f5f7; line-height: 1.35; }
-    .event-place { font-size: 12.5px; color: var(--muted); margin-top: .2rem; }
-    .event-status {
-      font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: #111; background: var(--yellow-bright); padding: 4px 9px; border-radius: 980px; flex-shrink: 0;
-    }
-    .event-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: .9rem; }
-    .chip {
-      font-size: 12px; padding: 5px 11px; border-radius: 980px;
-      background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09); color: #d2d2d7;
-      white-space: nowrap; line-height: 1.35;
-    }
-    .chip.gold { background: rgba(255,214,10,.11); border-color: rgba(255,214,10,.32); color: var(--yellow-bright); }
-    .chip.win { background: linear-gradient(180deg, #FFD60A, #F5A800); border-color: transparent; color: #111; font-weight: 700; }
-
-    /* ---------- ROCKIES ---------- */
-    .rockies { background: #000; padding: 0 0 clamp(4.5rem, 9vw, 8rem); }
-    .rockies-panel {
-      position: relative; overflow: hidden; text-align: center;
-      border-radius: 36px; padding: clamp(2.6rem, 6vw, 5rem) clamp(1.35rem, 5vw, 4.5rem);
-      border: 1px solid rgba(255,214,10,.24);
-      background:
-        radial-gradient(120% 130% at 50% 0%, rgba(255,214,10,.2) 0%, rgba(20,20,22,.92) 46%, #060606 100%);
-      box-shadow: 0 40px 100px rgba(0,0,0,.5);
-    }
-    .rockies-panel .hex-bg { opacity: .55; -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 20%, transparent 78%); }
-    .rockies-inner { position: relative; }
-    .rockies-panel .display { font-size: clamp(2.8rem, 6.8vw, 5.4rem); max-width: 880px; margin-left: auto; margin-right: auto; }
-    .rockies-panel .lead { margin: 0 auto; max-width: 640px; }
-    .countdown {
-      display: flex; justify-content: center; gap: clamp(8px, 1.6vw, 16px); flex-wrap: nowrap;
-      margin: clamp(2rem, 4vw, 2.8rem) auto 0; max-width: 660px;
-    }
-    .cd-box {
-      flex: 1 1 0; min-width: 0; max-width: 150px;
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.11);
-      border-radius: 22px; padding: clamp(1rem, 2.2vw, 1.5rem) .5rem clamp(.85rem, 1.8vw, 1.15rem);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    }
-    .cd-num {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.3rem, 5.6vw, 3.6rem); line-height: 1;
-      background: linear-gradient(180deg, #FFF3B0 0%, #FFD60A 45%, #F5A800 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .cd-label { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .4rem; }
-    .cd-live { color: var(--yellow-bright); font-weight: 600; margin-top: 1rem; }
-    .rockies-details {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
-      max-width: 880px; margin: clamp(2.2rem, 4vw, 3rem) auto 0; text-align: left;
-      padding-top: 1.8rem; border-top: 1px solid rgba(255,255,255,.1);
-    }
-    .detail-label { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
-    .detail-value { font-size: 14px; font-weight: 500; line-height: 1.5; color: #f5f5f7; }
-    .rockies-actions { display: flex; justify-content: center; gap: .9rem; flex-wrap: wrap; margin-top: clamp(2rem, 4vw, 2.8rem); }
-    .rockies-also { font-size: 13px; color: var(--muted); margin-top: 1.5rem; line-height: 1.6; }
-    .rockies-also strong { color: #d2d2d7; font-weight: 600; }
-
-    /* ---------- CONNECT ---------- */
-    .connect {
-      position: relative; overflow: hidden; text-align: center; color: #111;
-      background: linear-gradient(180deg, #FFD60A 0%, #F5A800 100%);
-      padding: clamp(4.5rem, 9vw, 7.5rem) 0;
-    }
-    .connect .eyebrow { color: rgba(0,0,0,.58); }
-    .connect .display { font-size: clamp(2.9rem, 7vw, 5.6rem); }
-    .connect p { max-width: 560px; margin: 0 auto; font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.65; color: rgba(0,0,0,.72); font-weight: 500; }
-    .connect-actions { display: flex; justify-content: center; gap: .9rem; flex-wrap: wrap; margin-top: 2rem; }
-    .connect-links { margin-top: 1.6rem; font-size: 13px; font-weight: 600; display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap; }
-    .connect-links a { color: #111; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.3); padding-bottom: 1px; transition: opacity .2s; }
-    .connect-links a:hover { opacity: .65; }
-    .connect-hex { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: .35; }
-    .connect-hex.left { left: -70px; }
-    .connect-hex.right { right: -70px; }
-
-    /* ---------- FOOTER ---------- */
-    footer { background: #050505; padding: 2.5rem 0 2rem; border-top: 1px solid rgba(255,255,255,.07); }
-    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .footer-sponsors { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
-    .footer-chip { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 980px; padding: 5px 12px; font-size: 11.5px; color: #d2d2d7; }
-    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: .75rem 2rem; flex-wrap: wrap; padding-top: 1.4rem; font-size: 11.5px; color: #6e6e73; line-height: 1.6; }
-    .footer-bottom a { color: #a1a1a6; text-decoration: none; transition: color .2s; }
-    .footer-bottom a:hover { color: var(--yellow-bright); }
-    .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .footer-legal { display: flex; flex-direction: column; gap: 2px; }
-
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 1000px) {
-      .bento { grid-template-columns: repeat(6, 1fr); }
-      .tile-team { grid-column: span 6; min-height: 400px; }
-      .tile-skills { grid-column: span 6; }
-      .tile-photo { grid-column: span 3; min-height: 230px; }
-      .awards-head, .life-top { grid-template-columns: 1fr; gap: 2rem; }
-      .awards-grid { grid-template-columns: repeat(2, 1fr); }
-      .award-feature, .award-wide { grid-column: span 2; }
-      .split-head { align-items: flex-start; }
-    }
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
-      .hero-stage { grid-template-columns: 1fr 1fr; max-width: 620px; }
-      .hero-shot { grid-column: 1 / -1; width: clamp(220px, 54vw, 320px); }
-      .float-card { width: auto; animation: none; }
-      .float-left, .float-right { justify-self: stretch; }
-      .season { grid-template-columns: 1fr; gap: 1.4rem; }
-      .season-side { display: flex; align-items: baseline; gap: .9rem 1.25rem; flex-wrap: wrap; }
-      .season-year { line-height: .9; }
-      .season-tag { margin-top: 0; }
-      .season-record { margin-top: 0; }
-      .season-record span { display: inline; margin-left: 6px; }
-      .season-note { width: 100%; margin-top: 0; }
-      .rockies-details { grid-template-columns: repeat(2, 1fr); }
-      .gallery-grid { column-count: 2; }
-    }
-    @media (max-width: 700px) {
-      .promo-long { display: none; }
-      .promo-short { display: inline; }
-      .promo { padding: 10px 44px 10px 14px; font-size: 12.5px; }
-      .promo-tag { display: none; }
-    }
-    @media (max-width: 640px) {
-      .container { padding: 0 1.15rem; }
-      .nav-inner { padding: 0 1.15rem; }
-      .brand-name { font-size: 1.08rem; }
-      .hero { padding-top: 3rem; }
-      .hero-name { letter-spacing: .32em; padding-left: .32em; }
-      .hero-cta { gap: 1rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat { padding: 1.5rem .75rem 1.35rem; }
-      .bento { grid-template-columns: 1fr; gap: 12px; }
-      .tile-team, .tile-skills, .tile-photo { grid-column: span 1; }
-      .tile-team { min-height: 320px; }
-      .tile-photo { min-height: 230px; }
-      .awards-grid { grid-template-columns: 1fr; }
-      .award-feature, .award-wide { grid-column: span 1; }
-      .feature-mark { font-size: 7rem; right: .8rem; opacity: .8; }
-      .gallery-grid { column-count: 2; column-gap: 10px; }
-      .gallery-item { margin-bottom: 10px; border-radius: 16px; }
-      .countdown { gap: 7px; }
-      .cd-box { border-radius: 16px; padding: .9rem .2rem .75rem; }
-      .cd-label { font-size: 9px; letter-spacing: .08em; }
-      .rockies-details { grid-template-columns: 1fr; gap: 1.1rem; text-align: center; }
-      .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; }
-      .connect-hex { display: none; }
-    }
-    @media (max-width: 480px) {
-      .gallery-grid { column-count: 1; }
-      .hero-tagline { margin-top: 1rem; }
-      .float-title { font-size: 1.55rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+@media(max-width:860px){
+  .links{display:none}
+  .hero .wrap,.about .wrap,.awards .top{grid-template-columns:1fr}
+  .pic{margin-top:1rem}
+  .yr{grid-template-columns:1fr;gap:1rem}
+  .grid{column-count:2}
+}
+@media(max-width:560px){
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:1.4rem}
+  .grid{column-count:1}
+  .facts{grid-template-columns:1fr;text-align:center}
+  .row{grid-template-columns:1fr;gap:.2rem}
+  footer a{margin:0 1rem 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- PROMO BANNER -->
-  <div class="promo" id="promo" role="region" aria-label="Upcoming event announcement">
-    <div class="promo-inner">
-      <span class="promo-tag">Upcoming</span>
-      <span class="promo-text">
-        <span class="promo-long"><strong>Canadian Rockies Regional</strong> · March 31 – April 3, 2027 · STEM Innovation Academy, Calgary, AB</span>
-        <span class="promo-short"><strong>Canadian Rockies Regional</strong> · Mar 31 – Apr 3, 2027</span>
-      </span>
-      <a href="#rockies" class="promo-link">Learn more
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-      </a>
-    </div>
-    <button class="promo-close" id="promoClose" aria-label="Dismiss announcement" type="button">&times;</button>
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="YellowJackets 9449, back to top">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z" fill="#FFD60A" stroke="#000" stroke-width="1.5"/><path d="M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg>
+      YellowJackets <b>9449</b>
+    </a>
+    <nav aria-label="Primary"><ul class="links">
+      <li><a href="#about">Us</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#life">Photos</a></li>
+      <li><a href="#seasons">Seasons</a></li>
+      <li><a href="#rockies">2027</a></li>
+    </ul></nav>
+    <a href="#connect" class="btn solid">Say hi</a>
   </div>
+</header>
 
-  <!-- NAV -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#top" class="brand" aria-label="YellowJackets 9449 — back to top">
-        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z" fill="#FFD60A"/>
-          <path d="M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-name">YELLOWJACKETS</span>
-        <span class="brand-num">9449</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#hive">The Hive</a></li>
-          <li><a href="#awards">Awards</a></li>
-          <li><a href="#life">Hive Life</a></li>
-          <li><a href="#seasons">Seasons</a></li>
-          <li><a href="#rockies">2027</a></li>
-        </ul>
-      </nav>
-      <a href="#connect" class="nav-cta">Connect</a>
-    </div>
-  </header>
+<main id="top">
 
-  <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <svg class="hex-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <pattern id="hexHero" width="52" height="90" patternUnits="userSpaceOnUse">
-            <path d="M26 0 52 15V45L26 60 0 45V15Z M0 75 26 60 52 75V105L26 120 0 105Z" fill="none" stroke="rgba(255,214,10,0.12)" stroke-width="1"/>
-          </pattern>
-        </defs>
-        <rect width="1440" height="900" fill="url(#hexHero)"/>
-      </svg>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-pill reveal">FIRST Robotics Competition · Calgary, Alberta</div>
-        <h1 class="reveal" style="--delay:.06s">
-          <span class="hero-name">YellowJackets</span>
-          <span class="hero-num">9449</span>
-        </h1>
-        <p class="hero-tagline reveal" style="--delay:.12s">Rookies in 2024. Regional champions in 2026.<span>Built in Calgary. Bound for what's next.</span></p>
-        <p class="hero-sub reveal" style="--delay:.18s">We're a student-led FIRST Robotics Competition team designing, building, and coding our own robots — and bringing our community along for every match.</p>
-        <div class="hero-cta reveal" style="--delay:.24s">
-          <a href="#hive" class="btn btn-gold">Meet the hive</a>
-          <a href="#rockies" class="link-arrow">2027 Canadian Rockies Regional <span>&rarr;</span></a>
-        </div>
-
-        <div class="hero-stage reveal" style="--delay:.3s">
-          <div class="float-card float-left">
-            <div class="float-eyebrow">2026 Season</div>
-            <div class="float-title">Regional Champions</div>
-            <div class="float-sub">Event winners at the Canadian Rockies Open @ KDays with Alliance 3.</div>
-          </div>
-          <div class="hero-shot">
-            <img src="IMG_3634.webp" alt="Close-up of the Team 9449 YellowJackets competition robot under arena lights" width="564" height="705">
-          </div>
-          <div class="float-card float-right">
-            <div class="float-eyebrow">Idaho Regional 2026</div>
-            <div class="float-title">FIRST Impact Award</div>
-            <div class="float-sub">The regional's top honour — and a berth to the FIRST Championship in Houston.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats" aria-label="Team at a glance">
-      <div class="container">
-        <div class="stats-grid reveal">
-          <div class="stat"><div class="stat-num">2024</div><div class="stat-label">Rookie season</div></div>
-          <div class="stat"><div class="stat-num"><span data-count="8">8</span></div><div class="stat-label">Events competed</div></div>
-          <div class="stat"><div class="stat-num"><span data-count="7">7</span></div><div class="stat-label">Judged awards</div></div>
-          <div class="stat"><div class="stat-num"><span data-count="1">1</span></div><div class="stat-label">Regional title</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- THE HIVE -->
-    <section class="section hive" id="hive">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow">The Hive</div>
-          <h2 class="display">Student-built.<br><span class="dim">Community-backed.</span></h2>
-          <p class="lead">We're the 9449 YellowJackets — a student-led FIRST Robotics Competition team from Calgary, Alberta, based at Renert School. Every season we design, fabricate, wire, code, and compete with a robot of our own making. Backed by the Alberta Robotics Association, Renert School, and a crew of generous local sponsors, we bring our community along for every match.</p>
-        </div>
-
-        <div class="bento">
-          <div class="tile tile-team reveal">
-            <img src="2026TeamPhoto.jpg" alt="Team 9449 YellowJackets in yellow hoodies posing together outdoors in the snow" loading="lazy">
-            <div class="tile-cap"><strong>The 2026 YellowJackets</strong>One hive, every season.</div>
-          </div>
-
-          <div class="tile tile-skills reveal" style="--delay:.08s">
-            <div>
-              <div class="kicker">What we build</div>
-              <h3>Four ways to<br>join the hive.</h3>
-            </div>
-            <div>
-              <div class="skill">
-                <div class="skill-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-                <div><div class="skill-name">CAD &amp; Design</div><div class="skill-desc">Modeling the robot in Onshape before a single part is cut.</div></div>
-              </div>
-              <div class="skill">
-                <div class="skill-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-                <div><div class="skill-name">Java Programming</div><div class="skill-desc">Writing the autonomous and teleop code that drives the bot.</div></div>
-              </div>
-              <div class="skill">
-                <div class="skill-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-                <div><div class="skill-name">Electrical &amp; Fabrication</div><div class="skill-desc">Wiring motors and sensors, then cutting and building parts in the shop.</div></div>
-              </div>
-              <div class="skill">
-                <div class="skill-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-                <div><div class="skill-name">Outreach &amp; Impact</div><div class="skill-desc">Storytelling, spirit, and community work — the heart of our FIRST Impact Award.</div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tile tile-photo reveal">
-            <img src="IMG_0461.JPG" alt="Team members gathered around the workshop table watching the season kickoff reveal" loading="lazy">
-            <div class="tile-cap">Kickoff night</div>
-          </div>
-          <div class="tile tile-photo reveal" style="--delay:.06s">
-            <img src="IMG_0859.JPG" alt="Student designing the 2026 robot in Onshape CAD" loading="lazy">
-            <div class="tile-cap">CAD in Onshape</div>
-          </div>
-          <div class="tile tile-photo reveal" style="--delay:.12s">
-            <img src="IMG_0831.JPG" alt="Students cutting robot parts at the bandsaw in the shop" loading="lazy">
-            <div class="tile-cap">Shop day</div>
-          </div>
-          <div class="tile tile-photo reveal" style="--delay:.18s">
-            <img src="IMG_0823.JPG" alt="Mentor and student wiring the robot control board" loading="lazy">
-            <div class="tile-cap">Wiring the bot</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AWARDS -->
-    <section class="section awards" id="awards">
-      <div class="container">
-        <div class="awards-head">
-          <div class="reveal">
-            <div class="eyebrow">Awards &amp; Honours</div>
-            <h2 class="display"><span class="silver">The hardware.</span></h2>
-            <p class="lead">Seven judged awards and a regional title in our first three seasons — from Rookie Inspiration in 2024 to the FIRST Impact Award and a trip to the FIRST Championship in 2026.</p>
-          </div>
-          <div class="awards-photo reveal" style="--delay:.1s">
-            <img src="IMG_2054.webp" alt="Six YellowJackets team members holding the blue FIRST Impact Award 2026 banner" loading="lazy">
-            <div class="tile-cap"><span>Idaho Regional · 2026</span><strong>FIRST Impact Award</strong></div>
-          </div>
-        </div>
-
-        <div class="awards-grid">
-          <article class="award award-feature reveal">
-            <div class="feature-mark" aria-hidden="true">1st</div>
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
-              <span class="award-year">2026 · Regional Champions</span>
-            </div>
-            <h3>Canadian Rockies Open @ KDays</h3>
-            <p>Event winners in Edmonton. As the 1st pick of Alliance 3, we teamed up with captain 9994, 9977, and 9991 to take the title.</p>
-            <div class="award-event">Rank 14 · 8–6–0 · Alliance 3</div>
-          </article>
-
-          <article class="award reveal" style="--delay:.06s">
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-              <span class="award-year">2026</span>
-            </div>
-            <h3>FIRST Impact Award</h3>
-            <p>FRC's most prestigious regional honour, recognizing sustained community impact and outreach — and earning the team a berth to the FIRST Championship in Houston.</p>
-            <div class="award-event">Idaho Regional · Nampa, ID</div>
-          </article>
-
-          <article class="award reveal">
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
-              <span class="award-year">2026</span>
-            </div>
-            <h3>Rising All-Star Award</h3>
-            <p>Recognized on the world stage at the FIRST Championship in Houston, Texas.</p>
-            <div class="award-event">Hopper Division · FIRST Championship</div>
-          </article>
-
-          <article class="award reveal" style="--delay:.06s">
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-              <span class="award-year">2025</span>
-            </div>
-            <h3>Regional Finalists</h3>
-            <p>Battled all the way to the finals at the Canadian Pacific Regional in Vancouver as Alliance 2.</p>
-            <div class="award-event">Canadian Pacific Regional · Vancouver, BC</div>
-          </article>
-
-          <article class="award award-wide reveal" style="--delay:.12s">
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
-              <span class="award-year">2025 &amp; 2026</span>
-            </div>
-            <span class="award-streak">Back-to-back</span>
-            <h3>Imagery Award in honor of Jack Kamen</h3>
-            <p>Two years running, the YellowJackets' look, spirit, and team identity stood out at the Canadian Pacific Regional — awarded in both 2025 and 2026.</p>
-            <div class="award-event">Canadian Pacific Regional · Vancouver, BC</div>
-          </article>
-
-          <article class="award reveal">
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-              <span class="award-year">2025</span>
-            </div>
-            <h3>FIRST Dean's List Finalist</h3>
-            <p>Armaan B was recognized at the Idaho Regional for leadership and technical excellence.</p>
-            <div class="award-event">Idaho Regional · Nampa, ID</div>
-          </article>
-
-          <article class="award reveal" style="--delay:.06s">
-            <div class="award-top">
-              <div class="award-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></div>
-              <span class="award-year">2024</span>
-            </div>
-            <h3>Rookie Inspiration Award</h3>
-            <p>Where it all began — our debut season in Victoria, BC set the tone for the seasons that followed.</p>
-            <div class="award-event">Canadian Pacific Regional · Victoria, BC</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- HIVE LIFE: VIDEO + GALLERY -->
-    <section class="section life" id="life">
-      <div class="container">
-        <div class="life-top">
-          <div class="reveal">
-            <div class="eyebrow">Hive Life</div>
-            <h2 class="display">Spirit of the swarm.</h2>
-            <p class="lead">Between matches you'll find us in the pits, in the shop, and occasionally in full bee costume. Press play on the FRC Bees Compilation, then scroll through life in the hive.</p>
-          </div>
-          <div class="reveal" style="--delay:.1s">
-            <div class="video-wrap">
-              <iframe src="https://www.youtube-nocookie.com/embed/O_0hpg3Llyk" title="FRC Bees Compilation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-            <p class="video-note">“FRC Bees Compilation” — via <a href="https://www.youtube.com/watch?v=O_0hpg3Llyk" target="_blank" rel="noopener">YouTube</a> · Thesaurus Dinosaurus</p>
-          </div>
-        </div>
-
-        <div class="gallery-grid reveal">
-          <a class="gallery-item" href="frc_teamphotos_2026-1.jpg" target="_blank" rel="noopener">
-            <img src="frc_teamphotos_2026-1.jpg" alt="Team 9449 in yellow jerseys posing in front of FIRST British Columbia banners" loading="lazy">
-            <div class="tile-cap">Canadian Pacific Regional · 2026</div>
-          </a>
-          <figure class="gallery-item">
-            <img src="056dffb7-2b2c-4c75-98c7-55a80564ebbd.JPG" alt="Alliance partners in yellow and red shirts posing with robots 9438 and 9449 on the arena floor" loading="lazy">
-            <div class="tile-cap">Alliance 4 on the floor · Idaho Regional</div>
-          </figure>
-          <a class="gallery-item" href="20260306_125133.jpg" target="_blank" rel="noopener">
-            <img src="20260306_125133.jpg" alt="A YellowJackets student being interviewed with a microphone in the pit area" loading="lazy">
-            <div class="tile-cap">Pit interview · Canadian Pacific Regional</div>
-          </a>
-          <figure class="gallery-item">
-            <img src="77f9e1215baf060f9cc5e3f9e305fd33.jpg" alt="Three team members in yellow REBUILT 2026 shirts huddling together before a match" loading="lazy">
-            <div class="tile-cap">Huddle before the match</div>
-          </figure>
-          <figure class="gallery-item">
-            <img src="20260328_115114%20(1).webp" alt="YellowJackets member leaning on the rail watching matches at the Idaho Regional" loading="lazy">
-            <div class="tile-cap">Watching from the rail</div>
-          </figure>
-          <figure class="gallery-item">
-            <img src="20260328_171509.webp" alt="Team member in a bee costume pulling a funny face for a selfie" loading="lazy">
-            <div class="tile-cap">Bee mode: activated</div>
-          </figure>
-          <figure class="gallery-item">
-            <img src="Bees_Swarm.webp" alt="A flash mob of people in yellow and black bee mascot costumes gathered in a convention centre" loading="lazy">
-            <div class="tile-cap">The swarm takes the FIRST Championship</div>
-          </figure>
-          <figure class="gallery-item">
-            <img src="Mentor_Chris_Sleeping.webp" alt="A mentor asleep in the championship stands with a yellow jacket draped over his head" loading="lazy">
-            <div class="tile-cap">Mentor down · power nap at the Championship</div>
-          </figure>
-          <figure class="gallery-item">
-            <img src="PXL_20260329_063138314.webp" alt="A team member asleep in a hotel bed wrapped in the FIRST Impact Award banner" loading="lazy">
-            <div class="tile-cap">The Impact Award banner, tucked in</div>
-          </figure>
-          <figure class="gallery-item">
-            <img src="Screenshot_2026-04-20_at_2.04.17_PM.webp" alt="A YellowJackets mentor in a yellow hoodie working on the robot in the pit" loading="lazy">
-            <div class="tile-cap">Pit crew focus</div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEASONS -->
-    <section class="section seasons" id="seasons">
-      <div class="container">
-        <div class="split-head reveal">
-          <div>
-            <div class="eyebrow">Competition History</div>
-            <h2 class="display"><span class="silver">Four seasons.<br>One trajectory.</span></h2>
-          </div>
-          <p class="lead">From a rookie showing in Victoria to a regional title and the world stage in Houston. Here's every event the YellowJackets have competed in — and what's next.</p>
-        </div>
-
-        <!-- 2024 -->
-        <div class="season reveal">
-          <div class="season-side">
-            <div class="season-year">2024</div>
-            <div class="season-tag">Rookie season</div>
-            <div class="season-record">7–8–0 <span>official record</span></div>
-          </div>
-          <div class="season-events">
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Canadian Pacific Regional</div>
-                  <div class="event-place">Victoria, BC · Feb 28 – Mar 2, 2024</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 13</span>
-                <span class="chip">2nd Pick · Alliance 4</span>
-                <span class="chip gold">★ Rookie Inspiration Award</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2025 -->
-        <div class="season reveal">
-          <div class="season-side">
-            <div class="season-year">2025</div>
-            <div class="season-tag">Sophomore season</div>
-            <div class="season-record">11–13–0 <span>official · 17–24–0 overall</span></div>
-            <div class="season-note">Regional Championship Pool: #719 with 53 points</div>
-          </div>
-          <div class="season-events">
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Canadian Pacific Regional</div>
-                  <div class="event-place">Vancouver, BC · Feb 26 – Mar 1, 2025</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 27</span>
-                <span class="chip">8–7–0</span>
-                <span class="chip">2nd Pick · Alliance 2</span>
-                <span class="chip gold">★ Regional Finalists</span>
-                <span class="chip gold">★ Imagery Award</span>
-              </div>
-            </div>
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Idaho Regional</div>
-                  <div class="event-place">Nampa, ID · Mar 26 – 29, 2025</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 37</span>
-                <span class="chip">3–6–0</span>
-                <span class="chip gold">★ FIRST Dean's List Finalist — Armaan B</span>
-              </div>
-            </div>
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">FIRST Alberta Canadian Rockies Open @ KDays</div>
-                  <div class="event-place">Edmonton, AB · Jul 18 – 20, 2025</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 9</span>
-                <span class="chip">6–11–0</span>
-                <span class="chip">2nd Pick · Alliance 2</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2026 -->
-        <div class="season reveal">
-          <div class="season-side">
-            <div class="season-year">2026</div>
-            <div class="season-tag">Championship season</div>
-            <div class="season-record">24–16–0 <span>official · 32–22–0 overall</span></div>
-            <div class="season-note">Regional Championship Pool: #74 with 122 points</div>
-          </div>
-          <div class="season-events">
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Canadian Pacific Regional</div>
-                  <div class="event-place">Vancouver, BC · Mar 4 – 7, 2026</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 10</span>
-                <span class="chip">8–5–0</span>
-                <span class="chip">Captain · Alliance 6</span>
-                <span class="chip gold">★ Imagery Award</span>
-              </div>
-            </div>
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Idaho Regional</div>
-                  <div class="event-place">Nampa, ID · Mar 26 – 28, 2026</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 6</span>
-                <span class="chip">11–6–0</span>
-                <span class="chip">Captain · Alliance 4</span>
-                <span class="chip gold">★ FIRST Impact Award</span>
-              </div>
-            </div>
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Hopper Division · FIRST Championship</div>
-                  <div class="event-place">Houston, TX · Apr 29 – May 2, 2026</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 38</span>
-                <span class="chip">5–5–0</span>
-                <span class="chip gold">★ Rising All-Star Award</span>
-              </div>
-            </div>
-            <div class="event highlight">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">FIRST Alberta Canadian Rockies Open @ KDays</div>
-                  <div class="event-place">Edmonton, AB · Jul 17 – 19, 2026</div>
-                </div>
-              </div>
-              <div class="event-meta">
-                <span class="chip">Rank 14</span>
-                <span class="chip">8–6–0</span>
-                <span class="chip">1st Pick · Alliance 3</span>
-                <span class="chip win">🏆 Event Winners</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2027 -->
-        <div class="season next reveal">
-          <div class="season-side">
-            <div class="season-year">2027</div>
-            <div class="season-tag">On the horizon</div>
-            <div class="season-record">2 events <span>registered</span></div>
-          </div>
-          <div class="season-events">
-            <div class="event">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Canadian Pacific Regional</div>
-                  <div class="event-place">Langley, BC · Mar 23 – 26, 2027 · Week 4</div>
-                </div>
-                <span class="event-status">Upcoming</span>
-              </div>
-            </div>
-            <div class="event highlight">
-              <div class="event-head">
-                <div>
-                  <div class="event-name">Canadian Rockies Regional</div>
-                  <div class="event-place">STEM Innovation Academy, Calgary, AB · Mar 31 – Apr 3, 2027 · Week 5</div>
-                </div>
-                <span class="event-status">Home event</span>
-              </div>
-              <div class="event-meta">
-                <span class="chip gold">Calgary's first FRC regional since 2019</span>
-                <span class="chip">Hosted by FIRST Alberta</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ROCKIES 2027 -->
-    <section class="rockies" id="rockies">
-      <div class="container">
-        <div class="rockies-panel reveal">
-          <svg class="hex-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <pattern id="hexRockies" width="52" height="90" patternUnits="userSpaceOnUse">
-                <path d="M26 0 52 15V45L26 60 0 45V15Z M0 75 26 60 52 75V105L26 120 0 105Z" fill="none" stroke="rgba(255,214,10,0.13)" stroke-width="1"/>
-              </pattern>
-            </defs>
-            <rect width="1200" height="700" fill="url(#hexRockies)"/>
-          </svg>
-          <div class="rockies-inner">
-            <div class="eyebrow">Upcoming · March 31 – April 3, 2027</div>
-            <h2 class="display"><span class="gold-text">The Canadian Rockies Regional is coming home.</span></h2>
-            <p class="lead">Calgary's first FRC regional since 2019 — and your YellowJackets are registered to compete. Join us at the STEM Innovation Academy as teams from across the region go head-to-head. The event is open to the public; competition days run April 1–3.</p>
-
-            <div class="countdown" id="countdown" aria-label="Countdown to the 2027 Canadian Rockies Regional">
-              <div class="cd-box"><div class="cd-num" id="cd-days">—</div><div class="cd-label">Days</div></div>
-              <div class="cd-box"><div class="cd-num" id="cd-hours">—</div><div class="cd-label">Hours</div></div>
-              <div class="cd-box"><div class="cd-num" id="cd-minutes">—</div><div class="cd-label">Minutes</div></div>
-              <div class="cd-box"><div class="cd-num" id="cd-seconds">—</div><div class="cd-label">Seconds</div></div>
-            </div>
-            <p class="cd-live" id="cd-live" hidden>The Canadian Rockies Regional is underway — go YellowJackets!</p>
-
-            <div class="rockies-details">
-              <div>
-                <div class="detail-label">Dates</div>
-                <div class="detail-value">March 31 – April 3, 2027<br>Week 5 · Public days Apr 1–3</div>
-              </div>
-              <div>
-                <div class="detail-label">Venue</div>
-                <div class="detail-value">STEM Innovation Academy<br>3636 Research Road NW, Calgary, AB</div>
-              </div>
-              <div>
-                <div class="detail-label">Format</div>
-                <div class="detail-value">FIRST Robotics Competition<br>Regional · Hosted by FIRST Alberta</div>
-              </div>
-              <div>
-                <div class="detail-label">Admission</div>
-                <div class="detail-value">Open to the public<br>Come cheer on the hive</div>
-              </div>
-            </div>
-
-            <div class="rockies-actions">
-              <a class="btn btn-gold" href="https://frc-events.firstinspires.org/2027/ABCA" target="_blank" rel="noopener">Event details ↗</a>
-              <a class="btn btn-outline-light" href="https://maps.google.com/?q=STEM+Innovation+Academy+3636+Research+Road+NW+Calgary+AB" target="_blank" rel="noopener">Get directions</a>
-            </div>
-            <p class="rockies-also">Also on our 2027 calendar: <strong>Canadian Pacific Regional</strong> · March 23–26, 2027 · Langley, BC</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONNECT -->
-    <section class="connect" id="connect">
-      <svg class="connect-hex left" width="320" height="360" viewBox="0 0 320 360" fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="2" aria-hidden="true">
-        <path d="M160 10 300 90v180L160 350 20 270V90L160 10Z"/>
-        <path d="M160 70 245 120v110L160 280 75 230V120L160 70Z"/>
-        <path d="M160 130 190 148v64L160 230 130 212V148L160 130Z"/>
-      </svg>
-      <svg class="connect-hex right" width="320" height="360" viewBox="0 0 320 360" fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="2" aria-hidden="true">
-        <path d="M160 10 300 90v180L160 350 20 270V90L160 10Z"/>
-        <path d="M160 70 245 120v110L160 280 75 230V120L160 70Z"/>
-        <path d="M160 130 190 148v64L160 230 130 212V148L160 130Z"/>
-      </svg>
-      <div class="container reveal">
-        <div class="eyebrow">Connect with the hive</div>
-        <h2 class="display">Come say hi in Calgary.</h2>
-        <p>Follow the build on Instagram and YouTube, cheer us on at the Canadian Rockies Regional, or hop into our Discord — that's where the team talks between meetings.</p>
-        <div class="connect-actions">
-          <a class="btn btn-dark" href="https://discord.gg/ZAhNpcnZd" target="_blank" rel="noopener">Join our Discord</a>
-          <a class="btn btn-outline-dark" href="https://www.instagram.com/hive_robotics_yyc" target="_blank" rel="noopener">Follow @hive_robotics_yyc</a>
-        </div>
-        <div class="connect-links">
-          <a href="https://www.youtube.com/@hiveroboticscalgary" target="_blank" rel="noopener">YouTube · @hiveroboticscalgary ↗</a>
-          <a href="https://www.youtube.com/watch?v=O_0hpg3Llyk" target="_blank" rel="noopener">Watch the FRC Bees Compilation ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <div class="footer-top">
-        <a href="#top" class="brand" aria-label="YellowJackets 9449 — back to top">
-          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z" fill="#FFD60A"/>
-            <path d="M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>
-          <span class="brand-name">YELLOWJACKETS</span>
-          <span class="brand-num">9449</span>
-        </a>
-        <div class="footer-sponsors">
-          <span>Supported by</span>
-          <span class="footer-chip">Alberta Robotics Association</span>
-          <span class="footer-chip">Renert School</span>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div class="footer-legal">
-          <span>© 2026 Team 9449 YellowJackets · FIRST Robotics Competition · Calgary, AB</span>
-          <span>Competition records via The Blue Alliance / FIRST Events API.</span>
-        </div>
-        <div class="footer-links">
-          <a href="https://www.instagram.com/hive_robotics_yyc" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.youtube.com/@hiveroboticscalgary" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://discord.gg/ZAhNpcnZd" target="_blank" rel="noopener">Discord</a>
-        </div>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>We’re 9449. Students in Calgary who <span class="hl">build robots.</span></h1>
+      <p class="sub">We design it, build it, code it, and drive it. Rookies in 2024, regional champs in 2026, and now we’re hosting one at home.</p>
+      <div class="btns">
+        <a href="#rockies" class="btn solid">Come see us in 2027</a>
+        <a href="#about" class="btn line">Meet the team</a>
       </div>
     </div>
-  </footer>
+    <div class="pic">
+      <span class="tape"></span>
+      <div class="frame"><img src="IMG_3634.webp" alt="Close-up of the YellowJackets competition robot under arena lights" width="564" height="705"></div>
+      <span class="note">regional champs!</span>
+    </div>
+  </div>
+</section>
 
-  <script>
-    (function () {
-      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<div class="stats">
+  <div class="wrap">
+    <div><strong>2024</strong><span>our rookie year</span></div>
+    <div><strong>8</strong><span>events played</span></div>
+    <div><strong>7</strong><span>judged awards</span></div>
+    <div><strong>1</strong><span>regional title</span></div>
+  </div>
+</div>
 
-      /* Scroll reveal */
-      var reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !prefersReduced) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-        reveals.forEach(function (el) { obs.observe(el); });
-      } else {
-        reveals.forEach(function (el) { el.classList.add('in'); });
-      }
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>A team of <span class="hl">students</span> and a few very patient mentors.</h2>
+      <p class="sub">We’re based at Renert School and backed by the Alberta Robotics Association and some great local sponsors. Everyone finds a spot.</p>
+      <ul class="does">
+        <li>CAD</li><li>Java code</li><li>Electrical</li><li>Machining</li><li>Outreach</li>
+      </ul>
+    </div>
+    <div class="snaps">
+      <figure class="snap"><img src="IMG_0461.JPG" alt="Team watching the season kickoff reveal" loading="lazy"><figcaption>kickoff night</figcaption></figure>
+      <figure class="snap"><img src="IMG_0859.JPG" alt="Student designing the robot in Onshape" loading="lazy"><figcaption>CAD time</figcaption></figure>
+      <figure class="snap"><img src="IMG_0831.JPG" alt="Students cutting parts at the bandsaw" loading="lazy"><figcaption>shop day</figcaption></figure>
+      <figure class="snap"><img src="IMG_0823.JPG" alt="Mentor and student wiring the control board" loading="lazy"><figcaption>wiring the bot</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-      /* Count-up stats */
-      var counters = document.querySelectorAll('[data-count]');
-      function runCounter(el) {
-        var target = parseFloat(el.getAttribute('data-count'));
-        var dur = 1100;
-        var start = performance.now();
-        function tick(now) {
-          var p = Math.min((now - start) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased);
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-      if (prefersReduced || !('IntersectionObserver' in window)) {
-        counters.forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
-      } else {
-        var co = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); }
-          });
-        }, { threshold: 0.5 });
-        counters.forEach(function (el) { el.textContent = '0'; co.observe(el); });
-      }
+<section class="awards" id="awards">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Some <span style="color:var(--yellow)">hardware</span> for the shelf.</h2>
+        <p class="sub">Seven judged awards and a regional win in three seasons.</p>
+      </div>
+      <img src="IMG_2054.webp" alt="Six team members holding the FIRST Impact Award banner" loading="lazy">
+    </div>
 
-      /* Countdown to Canadian Rockies Regional 2027 (March 31, 2027 00:00 MDT) */
-      var target = new Date('2027-03-31T00:00:00-06:00').getTime();
-      var cd = {
-        d: document.getElementById('cd-days'),
-        h: document.getElementById('cd-hours'),
-        m: document.getElementById('cd-minutes'),
-        s: document.getElementById('cd-seconds'),
-        live: document.getElementById('cd-live')
-      };
-      function pad(n) { return String(n).padStart(2, '0'); }
-      function tickCountdown() {
-        var diff = target - Date.now();
-        if (diff <= 0) {
-          if (cd.d) cd.d.textContent = '00';
-          if (cd.h) cd.h.textContent = '00';
-          if (cd.m) cd.m.textContent = '00';
-          if (cd.s) cd.s.textContent = '00';
-          if (cd.live) cd.live.hidden = false;
-          return;
-        }
-        if (cd.d) cd.d.textContent = Math.floor(diff / 86400000);
-        if (cd.h) cd.h.textContent = pad(Math.floor(diff / 3600000) % 24);
-        if (cd.m) cd.m.textContent = pad(Math.floor(diff / 60000) % 60);
-        if (cd.s) cd.s.textContent = pad(Math.floor(diff / 1000) % 60);
-      }
-      tickCountdown();
-      setInterval(tickCountdown, 1000);
+    <div class="big">
+      <small>2026 · Canadian Rockies Open @ KDays, Edmonton</small>
+      <h3>We won a regional.</h3>
+      <p>First pick of Alliance 3, teamed up with 9994, 9977 and 9991.</p>
+    </div>
 
-      /* Promo banner dismiss */
-      var promo = document.getElementById('promo');
-      var promoClose = document.getElementById('promoClose');
-      if (promo && promoClose) {
-        promoClose.addEventListener('click', function () { promo.remove(); });
-      }
+    <div class="row"><time>2026</time><div><h3>FIRST Impact Award</h3><p>Our best day. It also got us to the Championship in Houston.</p><small>Idaho Regional</small></div></div>
+    <div class="row"><time>2026</time><div><h3>Rising All-Star</h3><p>Picked up in Houston at the FIRST Championship.</p><small>Hopper Division</small></div></div>
+    <div class="row"><time>2025, 2026</time><div><h3>Imagery Award</h3><p>Two years in a row for how we look and act. Yes, there are bee costumes.</p><small>Canadian Pacific Regional</small></div></div>
+    <div class="row"><time>2025</time><div><h3>Regional finalists</h3><p>Made the finals in Vancouver as Alliance 2.</p><small>Canadian Pacific Regional</small></div></div>
+    <div class="row"><time>2025</time><div><h3>Dean’s List Finalist</h3><p>Congrats to Armaan B.</p><small>Idaho Regional</small></div></div>
+    <div class="row"><time>2024</time><div><h3>Rookie Inspiration</h3><p>Where it started, in Victoria.</p><small>Canadian Pacific Regional</small></div></div>
+  </div>
+</section>
 
-      /* Nav elevation on scroll */
-      var nav = document.getElementById('nav');
-      if (nav) {
-        var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-      }
-    })();
-  </script>
+<section class="life" id="life">
+  <div class="wrap">
+    <div class="head">
+      <h2>Life in the hive.</h2>
+      <a class="btn black" href="https://www.youtube.com/watch?v=O_0hpg3Llyk" target="_blank" rel="noopener">Watch the FRC bees video</a>
+    </div>
+    <div class="grid">
+      <figure><img src="2026TeamPhoto.jpg" alt="The team in yellow hoodies posing in the snow" loading="lazy"><figcaption>the whole hive</figcaption></figure>
+      <figure><img src="frc_teamphotos_2026-1.jpg" alt="Team in yellow jerseys in front of FIRST BC banners" loading="lazy"><figcaption>Vancouver, 2026</figcaption></figure>
+      <figure><img src="Bees_Swarm.webp" alt="People in bee costumes gathered in a convention centre" loading="lazy"><figcaption>the swarm takes Houston</figcaption></figure>
+      <figure><img src="056dffb7-2b2c-4c75-98c7-55a80564ebbd.JPG" alt="Alliance partners posing with robots 9438 and 9449" loading="lazy"><figcaption>Alliance 4, Idaho</figcaption></figure>
+      <figure><img src="77f9e1215baf060f9cc5e3f9e305fd33.jpg" alt="Three team members huddling before a match" loading="lazy"><figcaption>pre-match huddle</figcaption></figure>
+      <figure><img src="20260328_171509.webp" alt="Team member in a bee costume making a funny face" loading="lazy"><figcaption>bee mode on</figcaption></figure>
+      <figure><img src="20260306_125133.jpg" alt="Student being interviewed in the pits" loading="lazy"><figcaption>pit interview</figcaption></figure>
+      <figure><img src="Mentor_Chris_Sleeping.webp" alt="A mentor asleep in the stands with a yellow jacket over his head" loading="lazy"><figcaption>mentor power nap</figcaption></figure>
+      <figure><img src="PXL_20260329_063138314.webp" alt="Team member asleep in a hotel bed wrapped in the Impact Award banner" loading="lazy"><figcaption>Impact banner, tucked in</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="seasons">
+  <div class="wrap">
+    <h2>Every event so far.</h2>
+    <p class="sub" style="margin-bottom:2.5rem">Three seasons played, a fourth on the way.</p>
+
+    <div class="yr">
+      <div><h3>2024</h3><p class="rec">7–8–0<span>rookie season</span></p></div>
+      <div>
+        <div class="ev"><div><b>Canadian Pacific Regional</b><span class="where">Victoria, BC</span></div><div class="tags"><span class="tag">Rank 13</span><span class="tag">Alliance 4</span><span class="tag win">Rookie Inspiration</span></div></div>
+      </div>
+    </div>
+
+    <div class="yr">
+      <div><h3>2025</h3><p class="rec">11–13–0<span>17–24–0 counting everything</span></p></div>
+      <div>
+        <div class="ev"><div><b>Canadian Pacific Regional</b><span class="where">Vancouver, BC</span></div><div class="tags"><span class="tag">Rank 27</span><span class="tag">Alliance 2</span><span class="tag win">Finalists</span><span class="tag win">Imagery</span></div></div>
+        <div class="ev"><div><b>Idaho Regional</b><span class="where">Nampa, ID</span></div><div class="tags"><span class="tag">Rank 37</span><span class="tag win">Dean’s List Finalist</span></div></div>
+        <div class="ev"><div><b>Canadian Rockies Open @ KDays</b><span class="where">Edmonton, AB</span></div><div class="tags"><span class="tag">Rank 9</span><span class="tag">Alliance 2</span></div></div>
+      </div>
+    </div>
+
+    <div class="yr">
+      <div><h3>2026</h3><p class="rec">24–16–0<span>32–22–0 counting everything</span></p></div>
+      <div>
+        <div class="ev"><div><b>Canadian Pacific Regional</b><span class="where">Vancouver, BC</span></div><div class="tags"><span class="tag">Rank 10</span><span class="tag">Captain, Alliance 6</span><span class="tag win">Imagery</span></div></div>
+        <div class="ev"><div><b>Idaho Regional</b><span class="where">Nampa, ID</span></div><div class="tags"><span class="tag">Rank 6</span><span class="tag">Captain, Alliance 4</span><span class="tag win">Impact Award</span></div></div>
+        <div class="ev"><div><b>FIRST Championship, Hopper Division</b><span class="where">Houston, TX</span></div><div class="tags"><span class="tag">Rank 38</span><span class="tag win">Rising All-Star</span></div></div>
+        <div class="ev"><div><b>Canadian Rockies Open @ KDays</b><span class="where">Edmonton, AB</span></div><div class="tags"><span class="tag">Rank 14</span><span class="tag">Alliance 3</span><span class="tag win">Event winners</span></div></div>
+      </div>
+    </div>
+
+    <div class="yr next">
+      <div><h3>2027</h3><p class="rec">2 events<span>signed up</span></p></div>
+      <div>
+        <div class="ev"><div><b>Canadian Pacific Regional</b><span class="where">Langley, BC · Mar 23–26</span></div></div>
+        <div class="ev"><div><b>Canadian Rockies Regional</b><span class="where">Calgary, AB · Mar 31–Apr 3 · our home event</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rock" id="rockies">
+  <div class="wrap">
+    <h2>A regional in Calgary. Finally.</h2>
+    <p class="sub">The first one here since 2019, and we’re competing. It’s open to the public. Come make some noise.</p>
+
+    <div class="cd" aria-label="Countdown to the Canadian Rockies Regional">
+      <div><strong id="cd-d">0</strong><span>days</span></div>
+      <div><strong id="cd-h">00</strong><span>hours</span></div>
+      <div><strong id="cd-m">00</strong><span>mins</span></div>
+      <div><strong id="cd-s">00</strong><span>secs</span></div>
+    </div>
+    <p class="note" id="cd-live" hidden style="color:var(--yellow);margin-bottom:1.5rem">It’s on! Go YellowJackets!</p>
+
+    <dl class="facts">
+      <div><dt>when</dt><dd>March 31 to April 3, 2027. Public days are April 1–3.</dd></div>
+      <div><dt>where</dt><dd>STEM Innovation Academy, 3636 Research Road NW</dd></div>
+      <div><dt>cost</dt><dd>Free to watch</dd></div>
+    </dl>
+
+    <div class="btns">
+      <a class="btn solid" href="https://frc-events.firstinspires.org/2027/ABCA" target="_blank" rel="noopener">Event details</a>
+      <a class="btn line" href="https://maps.google.com/?q=STEM+Innovation+Academy+3636+Research+Road+NW+Calgary+AB" target="_blank" rel="noopener">Directions</a>
+    </div>
+    <p class="small">We’ll also be at the Canadian Pacific Regional in Langley, March 23–26.</p>
+  </div>
+</section>
+
+<section class="connect" id="connect">
+  <div class="wrap">
+    <h2>Come say hi.</h2>
+    <p class="sub">Follow along, or hop in our Discord. That’s where the team talks between meetings.</p>
+    <div class="btns">
+      <a class="btn black" href="https://discord.gg/ZAhNpcnZd" target="_blank" rel="noopener">Join the Discord</a>
+      <a class="btn line" href="https://www.instagram.com/hive_robotics_yyc" target="_blank" rel="noopener">@hive_robotics_yyc</a>
+    </div>
+    <div class="links2"><a href="https://www.youtube.com/@hiveroboticscalgary" target="_blank" rel="noopener">YouTube: @hiveroboticscalgary</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Team 9449 YellowJackets, Calgary, AB. Records from The Blue Alliance and FIRST.</span>
+    <span><a href="https://www.instagram.com/hive_robotics_yyc" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@hiveroboticscalgary" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/ZAhNpcnZd" target="_blank" rel="noopener">Discord</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var t=new Date('2027-03-31T00:00:00-06:00').getTime();
+  var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s'),l=document.getElementById('cd-live');
+  function p(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var x=t-Date.now();
+    if(x<=0){d.textContent='0';h.textContent=m.textContent=s.textContent='00';l.hidden=false;return}
+    d.textContent=Math.floor(x/864e5);
+    h.textContent=p(Math.floor(x/36e5)%24);
+    m.textContent=p(Math.floor(x/6e4)%60);
+    s.textContent=p(Math.floor(x/1e3)%60);
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
