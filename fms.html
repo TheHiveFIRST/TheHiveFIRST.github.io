@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>9449 FMS · A simple practice FMS for FRC teams</title>
+<meta name="description" content="The 9449 FMS is a simple, low-cost practice field management system for FRC. It runs match timings and teams, and works with both the Systemcore and the roboRIO."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z' fill='%23FFD60A'/%3E%3Cpath d='M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--yellow:#FFD60A;--gold:#F5A800;--text:#424245;--muted:#6e6e73;--light:#f5f5f7;--sans:'Outfit',Arial,Helvetica,sans-serif;--hand:'Caveat','Comic Sans MS',cursive}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:var(--sans);color:#1d1d1f;background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+::selection{background:var(--yellow);color:#000}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.4rem}
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,4.8vw,3rem);margin-bottom:1.2rem}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hand{font-family:var(--hand);font-weight:700}
+.btn{display:inline-block;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;border:2px solid #000;background:var(--yellow);color:#000;font:600 1.05rem var(--sans);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--gold)}
+.btn.line{background:transparent}
+.btn.line:hover{background:var(--yellow)}
+
+header{border-bottom:1px solid #e5e5ea}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.1rem}
+.brand b{background:#000;color:var(--yellow);font-size:.75rem;padding:3px 7px;border-radius:6px}
+header a.back{font-size:.95rem;font-weight:500;color:var(--text)}
+
+.hero{padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
+.hero h1{font-size:clamp(3rem,9vw,5.8rem);margin-bottom:1.1rem}
+.hero p{font-size:1.2rem;color:var(--text);max-width:520px;margin-bottom:1.6rem}
+.hero .btns{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.hero .fine{font-size:.92rem;color:var(--muted);margin:1rem 0 0}
+
+.does{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.does div{border:2px solid #000;border-radius:14px;padding:1.3rem 1.3rem 1.4rem}
+.does div:nth-child(2){background:var(--yellow);transform:rotate(-1deg)}
+.does h3{font-size:1.45rem;margin-bottom:.3rem}
+.does p{color:#1d1d1f}
+.does div:not(:nth-child(2)) p{color:var(--text)}
+
+.cost{background:#000;color:#fff}
+.cost .lead{font-size:1.15rem;color:#d2d2d7;max-width:560px;margin-bottom:1.8rem}
+.cost .lead strong{color:var(--yellow);font-weight:600}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.price{border:2px solid var(--yellow);border-radius:14px;padding:1.4rem 1.5rem}
+.price .hand{font-size:1.5rem;color:var(--yellow);line-height:1}
+.price strong{display:block;font-size:clamp(2.2rem,6vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.3rem 0 .6rem}
+.price p{color:#d2d2d7;font-size:1rem}
+.cost .note{margin-top:1.4rem;color:#a1a1a6;font-size:.98rem}
+
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:1rem;padding:1.1rem 0;border-top:2px solid #000;align-items:start}
+ol.steps li:last-child{border-bottom:2px solid #000}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#000;color:var(--yellow);font-weight:800}
+ol.steps h3{font-size:1.35rem;margin-bottom:.15rem}
+ol.steps p{color:var(--text)}
+code{background:var(--yellow);border:1.5px solid #000;border-radius:5px;padding:0 .4rem;font:600 .95em ui-monospace,Consolas,monospace}
+.setup .tip{margin-top:1.3rem;font-size:1.3rem}
+
+.get{background:var(--light);border-block:2px solid #000}
+.get .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem 3rem;align-items:center}
+.get h2{margin-bottom:.7rem}
+.get p{color:var(--text);margin-bottom:.7rem}
+.dl{background:var(--yellow);border:2px solid #000;border-radius:8px;box-shadow:8px 8px 0 #000;padding:1.6rem;text-align:center;transform:rotate(2deg)}
+.dl .hand{font-size:1.6rem;line-height:1;margin-bottom:.6rem}
+.dl .btn{background:#000;color:var(--yellow)}
+.dl .btn:hover{background:#1d1d1f}
+.dl small{display:block;margin-top:.8rem;font-weight:500}
+
+.help p{font-size:1.15rem;color:var(--text);max-width:560px;margin-bottom:1.2rem}
+footer{background:#000;color:#a1a1a6;font-size:.9rem;padding:1.5rem 0}
+footer a{color:var(--yellow)}
+
+@media(max-width:760px){
+  .does,.prices,.get .wrap{grid-template-columns:1fr}
+  .does div:nth-child(2){transform:none}
+  .dl{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.2 27.8 9v14L16 29.8 4.2 23V9L16 2.2Z" fill="#FFD60A" stroke="#000" stroke-width="1.5"/><path d="M8.5 12.2h15M6.8 16h18.4M8.5 19.8h15" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg>
+      YellowJackets <b>9449</b>
+    </a>
+    <a class="back" href="index.html">Back to the team page</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>The <span class="hl">9449 FMS.</span></h1>
+      <p>A simple practice FMS that any team can set up. It runs match timings and teams, and it works with both the Systemcore and the roboRIO.</p>
+      <div class="btns">
+        <a class="btn" href="https://cdn.hackclub.com/01a29b1d-b150-7560-88ea-893d594bc3ce/9449_FMS.exe">Download for Windows</a>
+        <a class="btn line" href="#setup">How to set it up</a>
+      </div>
+      <p class="fine">Windows 10 or 11. The launcher updates itself.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="does">
+        <div><h3>Match timings</h3><p>Start, run, and end matches on the clock.</p></div>
+        <div><h3>Teams</h3><p>Put the teams in and run your practice matches.</p></div>
+        <div><h3>Both controllers</h3><p>Systemcore and roboRIO robots both connect.</p></div>
+      </div>
+      <p style="margin-top:1.4rem;color:var(--text);max-width:560px">That’s all it does right now, on purpose. We kept it simple so teams can pick it up and start practicing.</p>
+    </div>
+  </section>
+
+  <section class="cost">
+    <div class="wrap">
+      <h2>The cheapest way to run <span style="color:var(--yellow)">an FMS.</span></h2>
+      <p class="lead">You need a <strong>VH-109 radio</strong> flashed with the practice firmware, a network switch, and a Windows computer. That’s the whole list.</p>
+      <div class="prices">
+        <div class="price"><span class="hand">for testing</span><strong>VH-109 + $10</strong><p>An unmanaged switch is all you need.</p></div>
+        <div class="price"><span class="hand">with team station isolation</span><strong>VH-109 + $30</strong><p>Get a managed switch instead.</p></div>
+      </div>
+      <p class="note">The computer can be whatever runs Windows 10 or 11. Even the kit of parts laptop works.</p>
+    </div>
+  </section>
+
+  <section class="setup" id="setup">
+    <div class="wrap">
+      <h2>Set up in <span class="hl">15–30 minutes.</span></h2>
+      <ol class="steps">
+        <li><div><h3>Get your radio ready</h3><p>Flash a VH-109 with the practice firmware.</p></div></li>
+        <li><div><h3>Add a switch</h3><p>Connect the radio and your computer through an unmanaged switch, or a managed one for team station isolation.</p></div></li>
+        <li><div><h3>Download the launcher</h3><p>Run it on your Windows 10 or 11 computer.</p></div></li>
+        <li><div><h3>Set the IP</h3><p>Set your FMS computer’s IP to <code>10.0.100.5</code> and you’re off to the races.</p></div></li>
+      </ol>
+      <p class="hand tip">The first time takes the longest. After that it’s pretty much plug and play.</p>
+    </div>
+  </section>
+
+  <section class="get">
+    <div class="wrap">
+      <div>
+        <h2>Get it.</h2>
+        <p>The launcher keeps itself up to date, so you only download it once.</p>
+        <p>We’re cleaning up the source code. It’ll be open source soon-ish.</p>
+      </div>
+      <div class="dl">
+        <div class="hand">9449_FMS.exe</div>
+        <a class="btn" href="https://cdn.hackclub.com/01a29b1d-b150-7560-88ea-893d594bc3ce/9449_FMS.exe">Download</a>
+        <small>Windows 10 / 11</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="help">
+    <div class="wrap">
+      <h2>Found a bug? Got a question?</h2>
+      <p>Send it our way and we’ll take a look.</p>
+      <a class="btn" href="mailto:tech@albertarobotics.com">tech@albertarobotics.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Team 9449 YellowJackets, Calgary, AB. <a href="index.html">Back to the team page</a></div>
+</footer>
+
+</body>
+</html>
